@@ -48,6 +48,11 @@
             "label": "C/C++: configure lesson runner (CMake)",
             "type": "shell",
             "command": "cmake",
+            "options": {
+                "env": {
+                    "PATH": "C:\\msys64\\ucrt64\\bin;${env:PATH}"
+                }
+            },
             "args": [
                 "-S",
                 "${workspaceFolder}/lesson-runner",
@@ -71,6 +76,11 @@
             "label": "C/C++: build lesson runner (CMake)",
             "type": "shell",
             "command": "cmake",
+            "options": {
+                "env": {
+                    "PATH": "C:\\msys64\\ucrt64\\bin;${env:PATH}"
+                }
+            },
             "args": [
                 "--build",
                 "${workspaceFolder}/lesson-runner/build"
