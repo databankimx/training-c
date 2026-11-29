@@ -1,5 +1,5 @@
 {
-  "schemaVersion": 2,
+  "schemaVersion": 3,
   "name": "Working With C",
   "folder": "training-c",
   "repoUrl": "https://github.com/databankimx/training-c.git",
@@ -7,11 +7,13 @@
   "baseDirectory": "C:\\Development\\training",
   "runTests": false,
   "installs": {
-    "notepadPlusPlus": { "install": true, "winget": "Notepad++.Notepad++" },
-    "git": { "install": true, "winget": "Git.Git" },
-    "powershell7": { "install": true, "pinned": "7", "winget": "Microsoft.PowerShell" },
+    "notepadPlusPlus": { "install": true, "required": false, "description": "Notepad++, a simple text editor for viewing files.", "winget": "Notepad++.Notepad++" },
+    "git": { "install": true, "required": true, "description": "Git, used to download and update this tutorial's code.", "winget": "Git.Git" },
+    "powershell7": { "install": true, "required": false, "description": "PowerShell 7, the shell that runs this tutorial's scripts.", "pinned": "7", "winget": "Microsoft.PowerShell" },
     "msys2": {
       "install": true,
+      "required": true,
+      "description": "MSYS2 with the GCC, CMake, Ninja and GDB toolchain for building C code.",
       "root": "C:\\msys64",
       "packages": [
         "mingw-w64-ucrt-x86_64-gcc",
@@ -22,7 +24,7 @@
         "mingw-w64-ucrt-x86_64-imagemagick"
       ]
     },
-    "vscode": { "install": true, "pinned": "1", "winget": "Microsoft.VisualStudioCode", "extensions": [ "ms-vscode.cpptools-extension-pack" ] }
+    "vscode": { "install": true, "required": true, "description": "Visual Studio Code, the editor used in this tutorial, with its extensions.", "pinned": "1", "winget": "Microsoft.VisualStudioCode", "extensions": [ "ms-vscode.cpptools-extension-pack" ] }
   },
   "steps": [
     {
