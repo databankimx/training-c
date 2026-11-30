@@ -45,17 +45,24 @@
             "detail": "Builds the active C file, then runs it in the terminal."
         },
         {
-            "label": "C/C++: configure lesson (CMake)",
-            "type": "process",
+            "label": "C/C++: configure lesson runner (CMake)",
+            "type": "shell",
             "command": "cmake",
+            "options": {
+                "env": {
+                    "PATH": "C:\\msys64\\ucrt64\\bin;${env:PATH}"
+                }
+            },
             "args": [
                 "-S",
-                "${fileDirname}/..",
+                "${workspaceFolder}/lesson-runner",
                 "-B",
-                "${fileDirname}/../build",
+                "${workspaceFolder}/lesson-runner/build",
                 "-G",
                 "Ninja",
-                "-DCMAKE_C_COMPILER=gcc"
+                "-DCMAKE_C_COMPILER=gcc",
+                "-DCMAKE_BUILD_TYPE=Debug",
+                "-DCMAKE_EXPORT_COMPILE_COMMANDS=ON"
             ],
             "presentation": {
                 "reveal": "silent",
@@ -63,17 +70,22 @@
                 "clear": false
             },
             "problemMatcher": [],
-            "detail": "Configures the lesson's CMake project, for a lesson with several source files."
+            "detail": "Configures the lesson runner's CMake project in lesson-runner\\build."
         },
         {
-            "label": "C/C++: build lesson (CMake)",
-            "type": "process",
+            "label": "C/C++: build lesson runner (CMake)",
+            "type": "shell",
             "command": "cmake",
+            "options": {
+                "env": {
+                    "PATH": "C:\\msys64\\ucrt64\\bin;${env:PATH}"
+                }
+            },
             "args": [
                 "--build",
-                "${fileDirname}/../build"
+                "${workspaceFolder}/lesson-runner/build"
             ],
-            "dependsOn": "C/C++: configure lesson (CMake)",
+            "dependsOn": "C/C++: configure lesson runner (CMake)",
             "dependsOrder": "sequence",
             "presentation": {
                 "reveal": "always",
@@ -87,13 +99,13 @@
                 "kind": "build",
                 "isDefault": false
             },
-            "detail": "Builds every source file in the lesson's CMake project, for a lesson with several source files."
+            "detail": "Builds the lesson runner and its tools in lesson-runner\\build."
         },
         {
-            "label": "C/C++: run lesson (CMake)",
-            "type": "process",
-            "command": "${fileDirname}/../build/program.exe",
-            "dependsOn": "C/C++: build lesson (CMake)",
+            "label": "C/C++: run lesson runner (CMake)",
+            "type": "shell",
+            "command": "${workspaceFolder}/lesson-runner/build/lesson-runner.exe",
+            "dependsOn": "C/C++: build lesson runner (CMake)",
             "dependsOrder": "sequence",
             "presentation": {
                 "reveal": "always",
@@ -105,7 +117,7 @@
                 "kind": "test",
                 "isDefault": false
             },
-            "detail": "Builds the lesson's CMake project, then runs its program in the terminal."
+            "detail": "Builds the lesson runner, then starts it."
         }
     ],
     "version": "2.0.0"
